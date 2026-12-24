@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TROTT APP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>TROTT APP — Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--panel2:#17243a;--line:#253651;--cyan:#45d9ff;--blue:#477cff;--muted:#91a4bf;--white:#f4f8ff;--green:#69edbd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3153 0%,#080d18 58%);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 15px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;padding:18px 2px 20px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#45d9ff,#477cff);display:grid;place-items:center;color:#07101d;font-size:25px;font-weight:950;box-shadow:0 0 25px #45d9ff45}.brand{font-weight:900;letter-spacing:2px;font-size:18px}.sub{color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:4px}.pill{font-size:10px;color:var(--cyan);background:#17334a;border:1px solid #28536e;padding:6px 9px;border-radius:30px}
+.card{background:linear-gradient(145deg,#142139ed,#0f1929ed);border:1px solid var(--line);border-radius:23px;padding:17px;margin-bottom:13px;box-shadow:0 12px 30px #0003}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:11px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.6px;font-weight:800}.scooter{font-weight:800;font-size:16px}
+.gauge-wrap{display:grid;place-items:center;padding:16px 0 10px}.gauge{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 220deg,var(--cyan) 0deg,var(--blue) 0deg,#263a58 0deg 280deg,transparent 280deg 360deg);position:relative;filter:drop-shadow(0 0 18px #3dcfff20)}.gauge:before{content:"";position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#192a43,#0d1626 70%);border:1px solid #314766}.gauge-inner{position:relative;text-align:center}.speed{font-size:82px;font-weight:250;letter-spacing:-5px;line-height:1}.unit{font-size:14px;color:var(--muted);letter-spacing:2px}.gps{margin-top:12px;color:var(--green);font-size:11px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#0d1728;border:1px solid #20324c;padding:13px;border-radius:16px}.metric span{color:var(--muted);font-size:10px}.metric strong{display:block;font-size:22px;margin-top:7px;letter-spacing:-.5px}.metric em{font-style:normal;color:var(--cyan);font-size:11px}
+.section-title{font-size:16px;font-weight:850;margin:0 0 13px}.voltage{font-size:35px;font-weight:750;letter-spacing:-1px;color:var(--cyan)}.voltage small{font-size:15px;color:var(--muted);font-weight:500}.bar{height:8px;border-radius:9px;background:#253651;overflow:hidden;margin:12px 0 8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:9px}.field{width:100%;background:#0b1525;border:1px solid #30435f;border-radius:13px;color:white;padding:13px;font-size:16px;margin-top:8px}button{border:0;border-radius:14px;padding:14px 15px;background:linear-gradient(100deg,var(--cyan),#79a8ff);color:#07111e;font-weight:850;font-size:14px;width:100%;cursor:pointer}button:disabled{opacity:.4}button.secondary{background:#1c2a40;color:var(--white);border:1px solid #334966}.actions{display:flex;gap:9px;margin-top:13px}.actions button{flex:1}.notice{font-size:11px;color:var(--muted);line-height:1.55;margin:11px 1px 0}.tabs{position:fixed;bottom:0;left:0;right:0;background:#0b1322f5;backdrop-filter:blur(18px);border-top:1px solid #263751;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}.tab{background:none;color:var(--muted);padding:8px 2px;font-size:10px;border-radius:12px}.tab.active{background:#1a3550;color:var(--cyan)}.tab b{display:block;font-size:19px;margin-bottom:3px}.page{display:none}.page.active{display:block}.check{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.check:last-child{border:0}.check input{width:19px;height:19px;accent-color:var(--cyan)}.history-item{padding:12px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}
+</style>
+</head>
+<body>
+<header><div class="logo">T</div><div><div class="brand">TROTT APP</div><div class="sub">ELECTRIC DASHBOARD · V2</div></div><div style="margin-left:auto" class="pill">G2 2026</div></header>
+<section id="home" class="page active">
+ <div class="card">
+  <div class="row"><div><div class="eyebrow">TABLEAU DE BORD</div><div class="scooter">KuKirin G2 2026</div></div><span class="pill" id="gpsPill">GPS OFF</span></div>
+  <div class="gauge-wrap"><div class="gauge" id="gauge"><div class="gauge-inner"><div class="eyebrow">VITESSE</div><div><span class="speed" id="speed">0</span></div><div class="unit">KM/H</div><div class="gps" id="gpsStatus">En attente du GPS</div></div></div></div>
+  <div class="metrics">
+   <div class="metric"><span>DISTANCE DU TRAJET</span><strong id="tripDistance">0,00 km</strong></div>
+   <div class="metric"><span>DURÉE</span><strong id="tripTime">00:00</strong></div>
+   <div class="metric"><span>VITESSE MAX</span><strong id="maxSpeed">0 <em>km/h</em></strong></div>
+   <div class="metric"><span>TOTAL PARCOURU</span><strong id="totalDistance">0,0 <em>km</em></strong></div>
+  </div>
+  <div class="actions"><button id="startBtn">Démarrer le trajet</button><button id="stopBtn" class="secondary" disabled>Terminer</button></div>
+  <p class="notice">Mesure GPS de l’iPhone : précision variable. Lance et consulte le suivi uniquement lorsque tu es à l’arrêt et en sécurité.</p>
+ </div>
+ <div class="card">
+  <div class="row"><div><div class="eyebrow">ÉLECTRICITÉ</div><h2 class="section-title" style="margin:5px 0 0">Batterie & tension</h2></div><span class="pill">SAISIE MANUELLE</span></div>
+  <div style="margin-top:13px" class="voltage"><span id="voltageValue">—</span><small> V</small></div>
+  <div class="bar"><i id="voltageBar"></i></div>
+  <div class="row small muted"><span>Tension indiquée par ton écran</span><span id="voltageHint">Non renseignée</span></div>
+  <label class="small muted" for="voltageInput" style="display:block;margin-top:15px">Entrer la tension affichée sur la trottinette</label>
+  <input class="field" id="voltageInput" type="number" inputmode="decimal" min="0" max="60" step="0.1" placeholder="Ex. 54,6">
+  <button class="secondary" style="margin-top:10px" id="saveVoltage">Enregistrer la tension</button>
+  <p class="notice">Cette valeur est saisie par toi : l’application ne lit pas encore les données du contrôleur. Intensité (A), puissance (W), température et pourcentage réel nécessitent une connexion électronique compatible.</p>
+ </div>
+</section>
+<section id="rides" class="page"><div class="card"><h2 class="section-title">Historique des trajets</h2><div id="rideList" class="muted small">Aucun trajet enregistré.</div></div></section>
+<section id="care" class="page"><div class="card"><h2 class="section-title">Carnet d’entretien</h2><label class="check"><input type="checkbox"> Vérifier visuellement les pneus</label><label class="check"><input type="checkbox"> Vérifier le fonctionnement des freins</label><label class="check"><input type="checkbox"> Contrôler la visserie visible</label><label class="check"><input type="checkbox"> Vérifier l’éclairage</label><label class="check"><input type="checkbox"> Nettoyer et sécher la trottinette</label><p class="notice">À effectuer à l’arrêt. En cas de défaut de freinage ou de pièce desserrée, fais vérifier la trottinette avant de rouler.</p></div></section>
+<section id="profile" class="page"><div class="card"><h2 class="section-title">Ma configuration</h2><div class="small muted">Modèle</div><input class="field" id="model" value="KuKirin G2 2026"><div class="small muted" style="margin-top:14px">Nom (facultatif)</div><input class="field" id="owner" placeholder="Mon nom"><button class="secondary" style="margin-top:12px" id="saveProfile">Enregistrer</button><div class="notice" id="savedMsg"></div></div><div class="card"><h2 class="section-title">À propos</h2><div class="muted small">TROTT APP · Version 2.0</div><p class="notice">Application indépendante non affiliée à KuKirin. La connexion Bluetooth au contrôleur n’est pas incluse.</p></div></section>
+<nav class="tabs"><button class="tab active" data-page="home"><b>◉</b>Dashboard</button><button class="tab" data-page="rides"><b>↗</b>Trajets</button><button class="tab" data-page="care"><b>⌁</b>Entretien</button><button class="tab" data-page="profile"><b>⚙</b>Profil</button></nav>
+<script>
+const $=id=>document.getElementById(id);let watch=null,running=false,startAt=0,lastPoint=null,tripMeters=0,maxSpeed=0,timer=null,rides=JSON.parse(localStorage.getItem('trott-rides')||'[]'),total=Number(localStorage.getItem('trott-total')||0);
+function fmt(n){return n.toFixed(2).replace('.',',')}
+function render(){$('tripDistance').textContent=fmt(tripMeters/1000)+' km';$('totalDistance').innerHTML=(total/1000).toFixed(1).replace('.',',')+' <em>km</em>';$('maxSpeed').innerHTML=Math.round(maxSpeed)+' <em>km/h</em>'}
+function time(){if(!running)return;let s=Math.floor((Date.now()-startAt)/1000);$('tripTime').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+$('startBtn').onclick=()=>{if(!navigator.geolocation){$('gpsStatus').textContent='GPS indisponible';return}if(running)return;running=true;startAt=Date.now();lastPoint=null;tripMeters=0;maxSpeed=0;$('startBtn').disabled=true;$('stopBtn').disabled=false;$('gpsStatus').textContent='Recherche GPS…';$('gpsPill').textContent='GPS…';timer=setInterval(time,1000);watch=navigator.geolocation.watchPosition(pos=>{let c=pos.coords,speed=c.speed==null?0:c.speed*3.6;$('speed').textContent=Math.round(speed);$('gpsStatus').textContent='GPS connecté';$('gpsPill').textContent='GPS ACTIF';maxSpeed=Math.max(maxSpeed,speed);let deg=Math.min(280,Math.max(0,speed/70*280));$('gauge').style.background=`conic-gradient(from 220deg,var(--cyan) 0deg,var(--blue) ${deg}deg,#263a58 ${deg}deg 280deg,transparent 280deg 360deg)`;if(lastPoint){let R=6371000,rad=x=>x*Math.PI/180,la1=rad(lastPoint.latitude),la2=rad(c.latitude),dl=la2-la1,do_=rad(c.longitude-lastPoint.longitude),a=Math.sin(dl/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(do_/2)**2,d=2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));if(d<100&&d>2)tripMeters+=d}lastPoint=c;render()},()=>{$('gpsStatus').textContent='GPS refusé / indisponible';$('gpsPill').textContent='GPS ERREUR'},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})};
+$('stopBtn').onclick=()=>{if(!running)return;running=false;clearInterval(timer);if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;$('speed').textContent='0';$('gpsStatus').textContent='Trajet terminé';$('gpsPill').textContent='GPS OFF';$('startBtn').disabled=false;$('stopBtn').disabled=true;if(tripMeters>0){total+=tripMeters;localStorage.setItem('trott-total',total);rides.unshift({date:new Date().toLocaleString('fr-FR'),km:fmt(tripMeters/1000),max:Math.round(maxSpeed)});rides=rides.slice(0,30);localStorage.setItem('trott-rides',JSON.stringify(rides))}render();showRides()};
+function showRides(){$('rideList').innerHTML=rides.length?rides.map(r=>`<div class="history-item"><b>${r.km} km</b> · max ${r.max} km/h<div class="muted small">${r.date}</div></div>`).join(''):'Aucun trajet enregistré.'}
+$('saveVoltage').onclick=()=>{let v=Number($('voltageInput').value);if(!v||v<0||v>60){$('voltageHint').textContent='Valeur invalide';return}localStorage.setItem('trott-voltage',v);updateVoltage()};
+function updateVoltage(){let v=Number(localStorage.getItem('trott-voltage')||0);$('voltageValue').textContent=v?v.toFixed(1).replace('.',','):'—';$('voltageHint').textContent=v?'Valeur enregistrée':'Non renseignée';$('voltageBar').style.width=v?Math.min(100,v/60*100)+'%':'0%';$('voltageInput').value=v||''}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page))});
+$('saveProfile').onclick=()=>{localStorage.setItem('trott-model',$('model').value);localStorage.setItem('trott-owner',$('owner').value);$('savedMsg').textContent='Profil enregistré sur cet iPhone.'};
+$('model').value=localStorage.getItem('trott-model')||'KuKirin G2 2026';$('owner').value=localStorage.getItem('trott-owner')||'';showRides();render();updateVoltage();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
